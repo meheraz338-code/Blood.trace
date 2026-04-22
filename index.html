@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Trace | Be A Hero</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="bg-pulse"></div>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-heartbeat pulse-icon"></i>
+                <span class="trace-text">Blood</span> Trace
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#search">ডোনার খুঁজুন</a></li>
+                    <li><a href="#emergency">জরুরি রিকোয়েস্ট</a></li>
+                    <li><a href="about.html">আমরা কে</a></li>
+                    <li><a href="register.html" class="btn-join">যুক্ত হোন</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>হোন একজন <span class="highlight">রিয়েল হিরো</span></h1>
+            <p>"তুচ্ছ নয় রক্তদান, বাঁচাতে পারে একটি প্রাণ।"<br> Blood Trace এর সাথে যুক্ত হয়ে জীবন বাঁচান।
+            </p>
+            <div class="hero-btns">
+                <a href="#search" class="btn-primary">রক্ত দরকার?</a>
+                <a href="#" class="btn-secondary">রক্ত দিতে চাই</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="search" class="search-section">
+        <div class="container">
+            <div class="search-box">
+                <h2>দ্রুত রক্তদাতা খুঁজুন</h2>
+                <form class="search-form">
+                    <div class="input-group">
+                        <label>রক্তের গ্রুপ</label>
+                        <div class="custom-dropdown" id="bloodDropdown">
+                            <div class="dropdown-selected">
+                                <span id="selected-text">Select</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="dropdown-options">
+                                <div class="dropdown-item" data-value="A+">A+</div>
+                                <div class="dropdown-item" data-value="A-">A-</div>
+                                <div class="dropdown-item" data-value="B+">B+</div>
+                                <div class="dropdown-item" data-value="B-">B-</div>
+                                <div class="dropdown-item" data-value="O+">O+</div>
+                                <div class="dropdown-item" data-value="O-">O-</div>
+                                <div class="dropdown-item" data-value="AB+">AB+</div>
+                                <div class="dropdown-item" data-value="AB-">AB-</div>
+                            </div>
+                            <input type="hidden" name="blood_group" id="blood_input" value="">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>লোকেশন</label>
+                        <input type="text" placeholder="শহর বা এলাকা">
+                    </div>
+                    <button type="submit" class="btn-search">
+                        <i class="fas fa-search"></i> সার্চ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="post-request" class="post-request-section py-5">
+        <div class="container">
+            <div class="emergency-form-wrapper">
+                <div class="form-header text-center">
+                    <div class="pulse-ring">
+                        <i class="fas fa-siren-on blink-icon"></i>
+                    </div>
+                    <h2 class="text-white mt-3">জরুরি রক্তের <span class="text-primary-red">প্রয়োজন?</span></h2>
+                    <p class="text-muted">ফর্মটি পূরণ করুন, আপনার আশেপাশের ডোনারদের কাছে তাৎক্ষণিক নোটিফিকেশন চলে যাবে।
+                    </p>
+                </div>
+
+                <form class="emergency-form mt-4" action="#" method="POST">
+                    <div class="form-row">
+                        <div class="input-group-custom">
+                            <label>রোগীর জন্য রক্তের গ্রুপ</label>
+                            <select class="custom-input" required>
+                                <option value="" disabled selected>নির্বাচন করুন</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                        <div class="input-group-custom">
+                            <label>কত ব্যাগ (Unit) প্রয়োজন?</label>
+                            <input type="number" class="custom-input" placeholder="যেমন: 2" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group-custom">
+                            <label>হাসপাতালের নাম</label>
+                            <input type="text" class="custom-input" placeholder="হাসপাতালের সম্পূর্ণ নাম" required>
+                        </div>
+                        <div class="input-group-custom">
+                            <label>লোকেশন / এলাকা</label>
+                            <input type="text" class="custom-input" placeholder="শহর বা নির্দিষ্ট এলাকা" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group-custom">
+                            <label>যোগাযোগের নম্বর</label>
+                            <input type="tel" class="custom-input" placeholder="01XXXXXXXXX" required>
+                        </div>
+                        <div class="input-group-custom">
+                            <label>কখন রক্ত লাগবে?</label>
+                            <input type="datetime-local" class="custom-input" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group-custom full-width">
+                        <label>অতিরিক্ত মেসেজ (যদি থাকে)</label>
+                        <textarea class="custom-input" rows="3"
+                            placeholder="রোগীর অবস্থা বা অন্য কোনো তথ্য..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-emergency-submit">
+                        <i class="fas fa-paper-plane"></i> রিকোয়েস্ট পোস্ট করুন
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="emergency" class="emergency-feed py-5">
+        <div class="container">
+            <div class="section-title">
+                <h2><i class="fas fa-bell glow-icon"></i> জরুরি রিকোয়েস্ট ফিড</h2>
+                <p>সবচেয়ে সাম্প্রতিক এবং জরুরি রক্তের প্রয়োজনগুলো এখানে দেখুন।</p>
+            </div>
+
+            <div class="feed-grid">
+                <div class="feed-card urgent">
+                    <div class="card-header">
+                        <span class="blood-group">O+</span>
+                        <span class="status-badge">জরুরি</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>ঢাকা মেডিকেল কলেজ</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> শাহবাগ, ঢাকা</p>
+                        <p><i class="fas fa-tint"></i> ২ ইউনিট প্রয়োজন</p>
+                        <p class="time-stamp">২ মিনিট আগে পোস্ট করা হয়েছে</p>
+                    </div>
+                    <a href="tel:01700000000" class="btn-respond">সাড়া দিন</a>
+                </div>
+
+                <div class="feed-card">
+                    <div class="card-header">
+                        <span class="blood-group">A+</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>সিলেট ওসমানী মেডিকেল</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> সিলেট</p>
+                        <p><i class="fas fa-tint"></i> ১ ইউনিট প্রয়োজন</p>
+                        <p class="time-stamp">১৫ মিনিট আগে</p>
+                    </div>
+                    <a href="tel:01711111111" class="btn-respond">সাড়া দিন</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="global-impact py-5">
+        <div class="container">
+            <div class="impact-stats text-center">
+                <h2>আমাদের প্রভাব</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <h3 class="counter">১,২৫,৪৮৯+</h3>
+                        <p>মোট ডোনার</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-heart"></i>
+                        <h3 class="counter">৪,৫৬,১২০+</h3>
+                        <p>জীবন বেঁচেছে</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h3 class="counter">৮৯,৭৫৬+</h3>
+                        <p>সফল রিকোয়েস্ট</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="sms:+8801700000000?body=Blood Trace Admin, আমার জরুরি রক্ত প্রয়োজন! রক্তের গ্রুপ: [এখানে গ্রুপ লিখুন], লোকেশন: [এখানে লোকেশন লিখুন]। অনুগ্রহ করে দ্রুত যোগাযোগ করুন।"
+        class="floating-sms-btn" title="জরুরি এসএমএস পাঠান">
+        <div class="sms-icon-box">
+            <i class="fas fa-sms"></i>
+        </div>
+        <span class="sms-text">Quick SMS</span>
+    </a>
+
+    <script src="script.js"></script>
+
+    <footer class="blood-trace-footer">
+        <div class="container">
+            <div class="footer-content-grid">
+
+                <div class="footer-widget brand-info">
+                    <a href="index.html" class="footer-brand-logo">
+                        <i class="fas fa-drop"></i> Blood Trace
+                    </a>
+                    <p class="footer-desc">
+                        প্রযুক্তি ও মানবতার মেলবন্ধনে তৈরি একটি আধুনিক রক্তদান প্ল্যাটফর্ম। আমাদের উদ্দেশ্য একটাই—জরুরি
+                        মুহূর্তে দ্রুত রক্তদাতা খুঁজে বের করে জীবন বাঁচানো।
+                    </p>
+
+                    <div class="footer-socials">
+                        <a href="#" class="social-btn facebook" title="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn youtube" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-btn instagram" title="Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-btn linkedin" title="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-widget quick-links">
+                    <h3 class="widget-title">প্রয়োজনীয় লিংক</h3>
+                    <ul>
+                        <li><a href="index.html#search"><i class="fas fa-caret-right"></i> ডোনার খুঁজুন</a></li>
+                        <li><a href="index.html#post-request"><i class="fas fa-caret-right"></i> জরুরি রিকোয়েস্ট</a>
+                        </li>
+                        <li><a href="about.html"><i class="fas fa-caret-right"></i> আমাদের টিম</a></li>
+                        <li><a href="register.html"><i class="fas fa-caret-right"></i> রক্তদাতা হোন</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-widget contact-widget">
+                    <h3 class="widget-title">যোগাযোগ</h3>
+                    <ul class="contact-details">
+                        <li>
+                            <div class="icon-box"><i class="fas fa-map-marker-alt"></i></div>
+                            <span>কুমিল্লা পলিটেকনিক ইনস্টিটিউট, কোটবাড়ী, কুমিল্লা</span>
+                        </li>
+                        <li>
+                            <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+                            <span>+880 17XX-XXXXXX</span>
+                        </li>
+                        <li>
+                            <div class="icon-box"><i class="fas fa-envelope"></i></div>
+                            <span>support@bloodtrace.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-copyright text-center">
+                <p>&copy; 2026 Blood Trace. All rights reserved. | Developed with <i
+                        class="fas fa-heart text-danger"></i> by <span class="highlight-team">Team Blood Trace</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

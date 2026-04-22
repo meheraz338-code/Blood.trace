@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Blood Trace</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="register-page">
+
+    <div class="bg-pulse"></div>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heartbeat pulse-icon"></i>
+                <span class="trace-text">Blood</span> Trace
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html#search">ডোনার খুঁজুন</a></li>
+                    <li><a href="index.html#emergency">জরুরি রিকোয়েস্ট</a></li>
+                    <li><a href="index.html">হোমপেজ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>ডোনার হিসেবে <span class="highlight">যুক্ত হোন</span></h2>
+                    <p>আপনার একটি ছোট পদক্ষেপ বাঁচাতে পারে একটি জীবন!</p>
+                </div>
+
+                <form class="auth-form" action="#" method="POST">
+                    <div class="form-row">
+                        <div class="auth-input-group">
+                            <label>সম্পূর্ণ নাম</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" placeholder="আপনার নাম লিখুন" required>
+                            </div>
+                        </div>
+                        <div class="auth-input-group">
+                            <label>ফোন নম্বর</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone-alt"></i>
+                                <input type="tel" placeholder="01XXXXXXXXX" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="auth-input-group">
+                            <label>রক্তের গ্রুপ</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-tint text-danger"></i>
+                                <select class="auth-select" required>
+                                    <option value="" disabled selected>নির্বাচন করুন</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="auth-input-group">
+                            <label>বর্তমান লোকেশন</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <input type="text" placeholder="শহর বা এলাকা" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="auth-input-group">
+                        <label>সর্বশেষ রক্তদানের তারিখ (যদি থাকে)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                            <input type="date">
+                        </div>
+                        <small class="text-muted">কখনো রক্ত না দিয়ে থাকলে খালি রাখুন।</small>
+                    </div>
+
+                    <div class="auth-input-group">
+                        <label>পাসওয়ার্ড সেট করুন</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="গোপন পাসওয়ার্ড" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit-auth">
+                        <i class="fas fa-user-plus"></i> অ্যাকাউন্ট তৈরি করুন
+                    </button>
+
+                    <p class="auth-footer-text">
+                        আগে থেকে অ্যাকাউন্ট আছে? <a href="#" class="login-link">লগইন করুন</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+</body>
+
+</html>

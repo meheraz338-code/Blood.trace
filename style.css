@@ -1,0 +1,1376 @@
+/* --- CSS Reset & Base Styles --- */
+:root {
+    --primary-red: #d90429;
+    --dark-red: #8d0801;
+    --deep-black: #121212;
+    --glass-bg: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --text-main: #f8f9fa;
+    --text-muted: #b0b0b0;
+    --glow: 0 0 15px rgba(217, 4, 41, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+    background-color: var(--deep-black);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.py-5 {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+/* --- Pulsing Background Effect --- */
+.bg-pulse {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(217, 4, 41, 0.05) 0%, rgba(18, 18, 18, 0) 70%);
+    animation: pulseBg 8s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes pulseBg {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+/* --- Header / Navbar --- */
+header {
+    background: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-main);
+}
+
+.trace-text {
+    color: var(--primary-red);
+}
+
+.pulse-icon {
+    color: var(--primary-red);
+    margin-right: 8px;
+    animation: pulseIcon 1.5s infinite;
+}
+
+@keyframes pulseIcon {
+    0% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+nav a:not(.btn-join):hover {
+    color: var(--primary-red);
+}
+
+.btn-join {
+    background-color: var(--primary-red);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: var(--glow);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.btn-join:hover {
+    transform: translateY(-2px);
+    background-color: var(--dark-red);
+}
+
+/* --- Hero Section Updated --- */
+.hero {
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+
+    /* নতুন থিমেটিক ব্যাকগ্রাউন্ড এবং গ্রেডিয়েন্ট */
+    background: linear-gradient(to right, rgba(18, 18, 18, 0.95), rgba(217, 4, 41, 0.45)),
+        url('https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+
+    /* স্ক্রল করার সময় দারুণ প্যারালাক্স ইফেক্ট দেবে */
+    background-attachment: fixed;
+}
+
+/* লেখার ওপর ফোকাস ধরে রাখার জন্য শ্যাডো আপডেট */
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+    /* টেক্সট যেন ব্যাকগ্রাউন্ডের সাথে মিশে না যায় */
+}
+
+/* 'রিয়েল হিরো' অংশের রং এবং কড়া শ্যাডো */
+.hero-content .highlight {
+    background: none;
+    -webkit-text-fill-color: initial;
+    color: #ff3b3b;
+    /* আগের চেয়ে একটু বেশি উজ্জ্বল লাল রং দেওয়া হলো */
+    font-weight: 900;
+    /* লেখাটা আরেকটু বোল্ড করা হলো */
+
+    /* কালো রঙের কড়া শ্যাডো, যা লেখাকে ব্যাকগ্রাউন্ড থেকে আলাদা করবে */
+    text-shadow:
+        2px 2px 4px #000000,
+        -1px -1px 4px #000000,
+        0px 5px 15px rgba(0, 0, 0, 0.9);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    /* আগের muted কালার থেকে একটু উজ্জ্বল করা হলো */
+    margin-bottom: 40px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+}
+
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn-primary,
+.btn-secondary {
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-red);
+    color: var(--text-main);
+    box-shadow: var(--glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 25px rgba(217, 4, 41, 0.9);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 2px solid var(--primary-red);
+    color: var(--text-main);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-red);
+}
+
+/* --- Search Section (Glassmorphism) --- */
+.search-section {
+    margin-top: -80px;
+    position: relative;
+    z-index: 10;
+}
+
+.search-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.search-box h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.search-form {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    flex: 1;
+    min-width: 250px;
+}
+
+.input-group label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.custom-select {
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--text-main);
+    padding: 0 15px;
+    font-size: 1rem;
+    transition: border 0.3s ease;
+}
+
+.input-group input:focus,
+.custom-select:focus {
+    border-color: var(--primary-red);
+    outline: none;
+    box-shadow: 0 0 10px rgba(217, 4, 41, 0.4);
+}
+
+.custom-select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.btn-search {
+    height: 50px;
+    align-self: flex-end;
+    padding: 0 30px;
+    background-color: var(--primary-red);
+    border: none;
+    border-radius: 10px;
+    color: var(--text-main);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-search:hover {
+    background-color: var(--dark-red);
+    transform: scale(1.05);
+}
+
+/* --- Emergency Feed (Glow & Hover Effects) --- */
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+}
+
+.glow-icon {
+    color: var(--primary-red);
+    filter: drop-shadow(var(--glow));
+}
+
+.section-title p {
+    color: var(--text-muted);
+}
+
+.feed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feed-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 25px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.feed-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-red);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.feed-card.urgent {
+    border-left: 5px solid var(--primary-red);
+    box-shadow: 0 0 10px rgba(217, 4, 41, 0.2);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.blood-group {
+    background-color: var(--primary-red);
+    color: var(--text-main);
+    font-size: 1.8rem;
+    font-weight: 700;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: var(--glow);
+}
+
+.status-badge {
+    color: var(--primary-red);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.card-body h3 {
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-size: 1rem;
+}
+
+.card-body i {
+    color: var(--primary-red);
+    margin-right: 8px;
+}
+
+.time-stamp {
+    font-size: 0.8rem;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.btn-respond {
+    display: inline-block;
+    text-decoration: none;
+    width: 100%;
+    text-align: center;
+    padding: 12px;
+    background-color: transparent;
+    border: 1px solid var(--primary-red);
+    color: var(--primary-red);
+    border-radius: 8px;
+    font-weight: 700;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.feed-card:hover .btn-respond {
+    background-color: var(--primary-red);
+    color: var(--text-main);
+    box-shadow: var(--glow);
+}
+
+/* --- Global Impact Section --- */
+.global-impact {
+    background: var(--deep-black);
+    position: relative;
+}
+
+.global-impact h2 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.stat-item {
+    background: var(--glass-bg);
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid var(--glass-border);
+}
+
+.stat-item i {
+    font-size: 2.5rem;
+    color: var(--primary-red);
+    margin-bottom: 20px;
+    filter: drop-shadow(var(--glow));
+}
+
+.stat-item h3 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.stat-item p {
+    color: var(--text-muted);
+}
+
+/* --- Footer --- */
+footer {
+    padding: 20px 0;
+    background: #0a0a0a;
+    text-align: center;
+    border-top: 1px solid var(--glass-border);
+}
+
+footer p {
+    color: var(--text-muted);
+}
+
+.pulse-text {
+    text-decoration: none;
+    color: var(--primary-red);
+    font-weight: 600;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-btns {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav ul {
+        display: none;
+        /* simple hidden for now */
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .input-group {
+        width: 100%;
+    }
+}
+
+/* --- Custom JS Dropdown Styles --- */
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+    user-select: none;
+}
+
+.dropdown-selected {
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--text-main);
+    padding: 0 15px;
+    font-size: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dropdown-selected:hover,
+.custom-dropdown.active .dropdown-selected {
+    border-color: var(--primary-red);
+    box-shadow: 0 0 10px rgba(217, 4, 41, 0.4);
+}
+
+.custom-dropdown.active .dropdown-selected i {
+    transform: rotate(180deg);
+    transition: transform 0.3s ease;
+}
+
+.dropdown-options {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    background: rgba(18, 18, 18, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+    /* hidden এর পরিবর্তে auto দেওয়া হলো যাতে স্ক্রল করা যায় */
+    overflow-x: hidden;
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    z-index: 100;
+}
+
+.custom-dropdown.active .dropdown-options {
+    max-height: 400px;
+    /* ৩০০ পিক্সেল থেকে বাড়িয়ে ৪০০ পিক্সেল করা হলো যাতে সবগুলো অপশন ধরে */
+    opacity: 1;
+    visibility: visible;
+}
+
+.dropdown-item {
+    padding: 12px 15px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background 0.3s ease, padding-left 0.3s ease;
+}
+
+.dropdown-item:hover {
+    background: var(--primary-red);
+    padding-left: 25px;
+    /* চমৎকার একটি হোভার ইফেক্ট */
+}
+
+/* Scrollbar for Dropdown */
+.dropdown-options::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dropdown-options::-webkit-scrollbar-thumb {
+    background: var(--primary-red);
+    border-radius: 10px;
+}
+
+/* =========================================
+   Registration & Auth Pages Styles 
+========================================= */
+
+.register-page {
+    background: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.95)),
+        url('https://images.unsplash.com/photo-1536856136534-bb679c52a9aa?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.auth-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    min-height: calc(100vh - 80px);
+    /* হেডার বাদে বাকি অংশ */
+}
+
+.auth-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    max-width: 800px;
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.auth-header p {
+    color: var(--text-muted);
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.auth-input-group {
+    flex: 1;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-input-group label {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    color: var(--primary-red);
+    font-size: 1.1rem;
+}
+
+.input-with-icon input,
+.input-with-icon .auth-select {
+    width: 100%;
+    height: 50px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--text-main);
+    padding: 0 15px 0 45px;
+    /* আইকনের জন্য বামে জায়গা রাখা */
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+}
+
+.input-with-icon input:focus,
+.input-with-icon .auth-select:focus {
+    border-color: var(--primary-red);
+    outline: none;
+    box-shadow: 0 0 12px rgba(217, 4, 41, 0.4);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.auth-select option {
+    background-color: var(--deep-black);
+    color: var(--text-main);
+}
+
+.text-muted {
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+.btn-submit-auth {
+    width: 100%;
+    height: 55px;
+    background-color: var(--primary-red);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--glow);
+}
+
+.btn-submit-auth:hover {
+    background-color: var(--dark-red);
+    transform: translateY(-3px);
+}
+
+.auth-footer-text {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--text-muted);
+}
+
+.login-link {
+    color: var(--primary-red);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.login-link:hover {
+    color: white;
+    text-shadow: var(--glow);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .auth-card {
+        padding: 30px 20px;
+    }
+}
+
+/* =========================================
+   About Us & Team Unified Design 
+========================================= */
+
+.about-page-new {
+    background-color: var(--deep-black);
+    color: var(--text-main);
+}
+
+/* Purpose Section */
+.purpose-section {
+    padding-top: 80px;
+    padding-bottom: 40px;
+}
+
+.purpose-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(217, 4, 41, 0.2);
+    padding: 50px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.purpose-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #ff4b4b, var(--primary-red), #8d0801);
+}
+
+.text-glow {
+    text-shadow: 0 0 15px rgba(217, 4, 41, 0.6);
+}
+
+.purpose-card .lead-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #f8f9fa;
+    line-height: 1.6;
+}
+
+.purpose-card .sub-text {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* Team Grid Section */
+.team-grid-new {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.team-member-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.4));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 30px 20px;
+    width: 280px;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.team-member-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-red);
+    box-shadow: 0 10px 30px rgba(217, 4, 41, 0.2);
+    background: linear-gradient(145deg, rgba(217, 4, 41, 0.1), rgba(0, 0, 0, 0.6));
+}
+
+.img-box {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px auto;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--primary-red), #ff4b4b);
+    box-shadow: 0 0 20px rgba(217, 4, 41, 0.4);
+    transition: transform 0.4s ease;
+}
+
+.team-member-card:hover .img-box {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(217, 4, 41, 0.6);
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--deep-black);
+}
+
+.team-member-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: white;
+}
+
+.team-member-card .dept {
+    font-size: 0.95rem;
+    color: var(--primary-red);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.team-member-card .inst {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* =========================================
+   Emergency Post Form Styles 
+========================================= */
+
+.post-request-section {
+    background: linear-gradient(180deg, var(--deep-black) 0%, rgba(217, 4, 41, 0.05) 100%);
+    position: relative;
+}
+
+.emergency-form-wrapper {
+    max-width: 850px;
+    margin: 0 auto;
+    background: rgba(18, 18, 18, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(217, 4, 41, 0.3);
+    /* ইমার্জেন্সি বোঝাতে লাল বর্ডার */
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(217, 4, 41, 0.05);
+}
+
+/* Siren Icon Animation */
+.pulse-ring {
+    width: 70px;
+    height: 70px;
+    background: rgba(217, 4, 41, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    animation: alertPulse 2s infinite;
+}
+
+.blink-icon {
+    font-size: 2rem;
+    color: var(--primary-red);
+    text-shadow: 0 0 10px var(--primary-red);
+}
+
+@keyframes alertPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(217, 4, 41, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(217, 4, 41, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(217, 4, 41, 0);
+    }
+}
+
+/* Form Inputs */
+.emergency-form .form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.input-group-custom {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.input-group-custom.full-width {
+    margin-bottom: 25px;
+}
+
+.input-group-custom label {
+    font-size: 0.95rem;
+    color: #e0e0e0;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.custom-input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: var(--text-main);
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-family: 'Poppins', 'Hind Siliguri', sans-serif;
+    transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+    border-color: var(--primary-red);
+    outline: none;
+    box-shadow: 0 0 12px rgba(217, 4, 41, 0.5);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.custom-input option {
+    background-color: var(--deep-black);
+    color: var(--text-main);
+}
+
+/* Submit Button */
+.btn-emergency-submit {
+    width: 100%;
+    background: linear-gradient(90deg, #d90429, #8d0801);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(217, 4, 41, 0.4);
+}
+
+.btn-emergency-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(217, 4, 41, 0.6);
+    background: linear-gradient(90deg, #ff4b4b, #d90429);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .emergency-form .form-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .emergency-form-wrapper {
+        padding: 30px 20px;
+    }
+}
+
+/* =========================================
+   Ultimate Blood Trace Footer Styles 
+========================================= */
+
+.blood-trace-footer {
+    /* ডার্ক গ্রেডিয়েন্ট ব্যাকগ্রাউন্ড */
+    background: linear-gradient(180deg, #121212 0%, #050000 100%);
+    border-top: 1px solid rgba(217, 4, 41, 0.2);
+    padding-top: 70px;
+    color: #f8f9fa;
+    position: relative;
+    overflow: hidden;
+    margin-top: 60px;
+}
+
+/* ফুটারের ওপরের অংশে হালকা লাল গ্লো ইফেক্ট */
+.blood-trace-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 120px;
+    background: radial-gradient(ellipse, rgba(217, 4, 41, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.footer-content-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.5fr;
+    gap: 50px;
+    margin-bottom: 40px;
+}
+
+/* Brand Section */
+.footer-brand-logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.footer-brand-logo i {
+    color: var(--primary-red);
+    filter: drop-shadow(0 0 12px rgba(217, 4, 41, 0.6));
+}
+
+.footer-desc {
+    color: #a0a0a0;
+    line-height: 1.8;
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+    padding-right: 20px;
+}
+
+/* Dynamic Social Icons */
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.social-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Hover করলে নিজ নিজ ব্র্যান্ড কালারে গ্লো করবে */
+.social-btn.facebook:hover {
+    background: #1877F2;
+    border-color: #1877F2;
+    box-shadow: 0 5px 15px rgba(24, 119, 242, 0.5);
+    transform: translateY(-5px);
+}
+
+.social-btn.youtube:hover {
+    background: #FF0000;
+    border-color: #FF0000;
+    box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+    transform: translateY(-5px);
+}
+
+.social-btn.instagram:hover {
+    background: #E1306C;
+    border-color: #E1306C;
+    box-shadow: 0 5px 15px rgba(225, 48, 108, 0.5);
+    transform: translateY(-5px);
+}
+
+.social-btn.linkedin:hover {
+    background: #0A66C2;
+    border-color: #0A66C2;
+    box-shadow: 0 5px 15px rgba(10, 102, 194, 0.5);
+    transform: translateY(-5px);
+}
+
+/* Titles */
+.widget-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.widget-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--primary-red);
+    border-radius: 2px;
+}
+
+/* Quick Links */
+.quick-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.quick-links li {
+    margin-bottom: 12px;
+}
+
+.quick-links a {
+    color: #a0a0a0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quick-links a i {
+    color: var(--primary-red);
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.quick-links a:hover {
+    color: var(--primary-red);
+    padding-left: 5px;
+}
+
+.quick-links a:hover i {
+    transform: translateX(4px);
+}
+
+/* Contact Details */
+.contact-details {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-details li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: #a0a0a0;
+    line-height: 1.6;
+}
+
+.contact-details .icon-box {
+    width: 38px;
+    height: 38px;
+    background: rgba(217, 4, 41, 0.1);
+    border: 1px solid rgba(217, 4, 41, 0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-red);
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.contact-details li:hover .icon-box {
+    background: var(--primary-red);
+    color: white;
+    box-shadow: 0 0 10px rgba(217, 4, 41, 0.5);
+}
+
+/* Divider & Copyright */
+.footer-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    margin: 20px 0;
+}
+
+.footer-copyright {
+    padding: 20px 0 30px;
+    color: #777;
+    font-size: 0.95rem;
+}
+
+.highlight-team {
+    color: var(--primary-red);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .footer-content-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .brand-info {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-content-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+.social-btn i {
+    font-family: "Font Awesome 6 Brands", sans-serif !important;
+    font-weight: 400 !important;
+}
+
+
+/* Active Menu Style */
+nav ul li a.active {
+    color: var(--primary-red);
+    font-weight: 600;
+    position: relative;
+}
+
+nav ul li a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-red);
+    border-radius: 2px;
+}
+
+/* =========================================
+   Floating Quick SMS Button 
+========================================= */
+
+.floating-sms-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    /* স্ক্রিনের ডান দিকের নিচে থাকবে */
+    background: linear-gradient(135deg, #d90429, #8d0801);
+    color: white;
+    padding: 10px 20px 10px 10px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(217, 4, 41, 0.5);
+    z-index: 1000;
+    /* সবার উপরে ভাসার জন্য */
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: pulseSmsAlert 2s infinite;
+}
+
+.floating-sms-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: linear-gradient(135deg, #ff4b4b, #d90429);
+    color: white;
+    box-shadow: 0 15px 35px rgba(217, 4, 41, 0.7);
+}
+
+.sms-icon-box {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sms-icon-box i {
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.sms-text {
+    letter-spacing: 0.5px;
+}
+
+/* Pulsing Animation for Emergency Vibe */
+@keyframes pulseSmsAlert {
+    0% {
+        box-shadow: 0 0 0 0 rgba(217, 4, 41, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(217, 4, 41, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(217, 4, 41, 0);
+    }
+}
+
+/* মোবাইলের জন্য বাটনটি একটু ছোট করা হলো */
+@media (max-width: 768px) {
+    .floating-sms-btn {
+        bottom: 20px;
+        right: 20px;
+        padding: 8px 15px 8px 8px;
+    }
+
+    .sms-icon-box {
+        width: 35px;
+        height: 35px;
+    }
+
+    .sms-icon-box i {
+        font-size: 1.2rem;
+    }
+
+    .sms-text {
+        font-size: 0.95rem;
+    }
+}
